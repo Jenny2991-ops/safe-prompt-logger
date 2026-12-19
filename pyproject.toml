@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "safe-prompt-logger"
+version = "0.1.0"
+description = "Privacy-safe prompt logging: redact personal data and secrets, then check a token budget before writing a JSON log entry."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Jenny2991-ops" },
+]
+keywords = ["llm", "logging", "redaction", "privacy", "token-budget"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+]
+dependencies = [
+    "prompt-redactor @ git+https://github.com/saiprasadveluru139/prompt-redactor.git",
+    "token-budget-guard @ git+https://github.com/saiprasadveluru139/token-budget-guard.git",
+]
+
+[project.scripts]
+safe-prompt-logger = "safe_prompt_logger.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Jenny2991-ops/safe-prompt-logger"
+"Built on: prompt-redactor" = "https://github.com/saiprasadveluru139/prompt-redactor"
+"Built on: token-budget-guard" = "https://github.com/saiprasadveluru139/token-budget-guard"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/safe_prompt_logger"]
